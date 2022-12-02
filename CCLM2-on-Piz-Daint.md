@@ -1,0 +1,114 @@
+# 7 steps to build and run CCLM2 on Piz Daint
+
+Currently under gcc
+
+1) **spack**: source and configure the preinstalled C2SM spack instance
+2) **OASIS library**: install (spack install oasis@master%gcc@9.3.0 fflags="-ffree-line-length-512")
+3) **.cime**: in your $HOME, clone https://github.com/pesieber/.cime
+4) **CCLM2 root directory**: in $PROJECT (or where you want to build CCLM2), create a base directory for CCLM2 (this will be $CCLM2ROOT)
+5) **CLM-oasis interface**: in $CCLM2ROOT, clone the OASIS interface for CLM: https://github.com/pesieber/cesm2_oas
+6) **CLM**: in $CCLM2ROOT, clone CLM (the CLM base directory will be $CLMROOT)
+* clm5.0 (original code forked from NCAR, main addition is my jobscript): https://github.com/pesieber/CTSM (clone the release-clm5.0 branch, see README)
+* CLM_features (Ronny's old code base with additional features, see README): https://github.com/pesieber/CLM5_features (clone main branch)
+7) **Compile**: to build either of the CLM versions (with/without OASIS library links and interface, for the European/global domain), run compile_cclm2.sh located in $CLMROOT
+
+# The details
+## 1) spack: source and configure the preinstalled C2SM spack instance
+a) Source the preinstalled C2SM spack instance (see https://c2sm.github.io/spack-c2sm/Install.html)
+```
+module load cray-python
+source /project/g110/spack/user/daint/spack/share/spack/setup-env.sh
+```
+
+Alternative: automatically source the correct preinstalled spack instance depending on the machine you are working on
+Add in your .bashrc:
+```
+case $(hostname -s) in  
+      tsa*|arolla*) module load python/3.7.4; export SPACK_ROOT=/project/g110/spack/user/tsa/spack ;;  
+      daint*) module load cray-python; export SPACK_ROOT=/project/g110/spack/user/daint/spack ;;  
+esac  
+source $SPACK_ROOT/share/spack/setup-env.sh  
+```
+
+b) Change location for spack package installations (default is $SCRATCH, use $PROJECT or $STORE which are not wiped-out regularly)
+Create config.yaml
+```
+mkdir .spack
+touch ~/.spack/config.yaml
+```
+Add in your config.yaml file:
+```
+config:
+   install_tree: /project/sm61/psieber/spack-install/
+```
+
+## 2) OASIS library: install with spack
+```
+spack install oasis@master%gcc@9.3.0 fflags="-ffree-line-length-512"
+```
+
+## 3) .cime: in your $HOME
+This provides the configuration files for our machine (pizdaint), compilers (gnu, gnu-oasis) and batch system (slurm).
+`config_machines.xml` defines the build and run environment (loaded modules), mpi library and directory structure. Also ESMF links if used.
+`config_compilers.xml` defines compiler flags. Flags for oasis are included here (compiler "gnu-oasis").
+
+With HTTPS or SSH key
+```
+git clone https://github.com/pesieber/.cime
+git clone git@github.com:pesieber/.cime.git
+```
+
+## 4) CCLM2 root directory: in $PROJECT (or where you want to build CCLM2), create a base directory for CCLM2 (this will be $CCLM2ROOT)
+e.g.
+```
+cd $PROJECT
+mkdir CCLM2
+```
+
+## 5) CLM-oasis interface: in $CCLM2ROOT, clone the OASIS interface for CLM: https://github.com/pesieber/cesm2_oas
+e.g.
+```
+cd CCLM2
+git clone https://github.com/pesieber/cesm2_oas
+```
+
+## 6) CLM: in $CCLM2ROOT, clone CLM (the CLM base directory will be $CLMROOT)
+Note: running `checkout_externals` will clone the component versions specified in `Externals.cfg`.
+
+a) clm5.0
+This is the original code forked from NCAR, main addition is my jobscript.
+e.g.
+```
+git clone -b release-clm5.0 https://github.com/pesieber/CTSM.git clm5.0
+cd clm5.0
+./manage_externals/checkout_externals
+```
+
+b) CLM_features
+This is Ronny's old code base with additional features, see README
+e.g.
+```
+git clone https://github.com/pesieber/CLM5_features
+cd CLM5_features
+./manage_externals/checkout_externals
+```
+
+## 7) Compile
+To build and run either of the CLM versions, run compile_cclm2.sh located in $CLMROOT.
+e.g.
+```
+cd clm5.0
+bash compile_cclm2.sh
+```
+
+Settings to review/adjust in `compile_cclm2.sh`:
+* $PROJ
+* With/without OASIS library links and interface
+* European/global domain
+* When new cesm input data are  needed on $SCRATCH, consider a separate xfer job to avoid rsyncing from the login node
+
+# Directory structure on $SCRATCH
+* CCLM2_cases
+* CCLM2_inputdata
+* CCLM2_logs
+* CCLM2_output
