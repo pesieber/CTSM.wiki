@@ -54,9 +54,13 @@ This provides the configuration files for our machine (pizdaint), compilers (gnu
 `config_machines.xml` defines the build and run environment (loaded modules), mpi library and directory structure. Also ESMF links if used.
 `config_compilers.xml` defines compiler flags. Flags for oasis are included here (compiler "gnu-oasis").
 
-With HTTPS or SSH key
+With HTTPS
 ```
 git clone https://github.com/pesieber/.cime
+```
+
+Or with SSH key
+```
 git clone git@github.com:pesieber/.cime.git
 ```
 
