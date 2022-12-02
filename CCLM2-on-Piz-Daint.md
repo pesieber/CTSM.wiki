@@ -13,7 +13,7 @@ Currently under gcc
 7) **Compile**: to build CLM (with/without OASIS library links and interface, for the European/global domain), run compile_cclm2.sh located in $CLMROOT
 
 # The details
-## 1) spack: source and configure the preinstalled C2SM spack instance
+## 1) spack
 a) Source the preinstalled C2SM spack instance (see https://c2sm.github.io/spack-c2sm/Install.html)
 ```
 module load cray-python
@@ -42,12 +42,14 @@ config:
    install_tree: /project/sm61/psieber/spack-install/
 ```
 
-## 2) OASIS library: install with spack
+## 2) OASIS library
+Install with spack.
 ```
 spack install oasis@master%gcc@9.3.0 fflags="-ffree-line-length-512"
 ```
 
-## 3) .cime: in your $HOME
+## 3) .cime
+Clone .cime in your $HOME from https://github.com/pesieber/.cime.
 This provides the configuration files for our machine (pizdaint), compilers (gnu, gnu-oasis) and batch system (slurm).
 `config_machines.xml` defines the build and run environment (loaded modules), mpi library and directory structure. Also ESMF links if used.
 `config_compilers.xml` defines compiler flags. Flags for oasis are included here (compiler "gnu-oasis").
@@ -67,7 +69,7 @@ mkdir CCLM2
 ```
 
 ## 5) CLM-oasis interface
-In $CCLM2ROOT, clone the OASIS interface for CLM: https://github.com/pesieber/cesm2_oas
+In $CCLM2ROOT, clone the OASIS interface for CLM from https://github.com/pesieber/cesm2_oas.
 e.g.
 ```
 cd CCLM2
@@ -79,7 +81,7 @@ In $CCLM2ROOT, clone CLM (the CLM base directory will be $CLMROOT)
 Note: running `checkout_externals` will clone the component versions specified in `Externals.cfg`.
 
 a) clm5.0
-This is the original code forked from NCAR, main addition is my jobscript.
+This is the original code forked from NCAR, main addition is my jobscript: https://github.com/pesieber/CTSM.git.
 e.g.
 ```
 git clone -b release-clm5.0 https://github.com/pesieber/CTSM.git clm5.0
@@ -88,7 +90,8 @@ cd clm5.0
 ```
 
 b) CLM5_features [currently not working]
-This is Ronny's old code base with additional features, see README. Note that the code is not based on release-clm5.0. For instance, it is not ported to python 3.
+This is Ronny's old code base with additional features, see README: https://github.com/pesieber/CLM5_features.
+Note that the code is not based on release-clm5.0. For instance, it is not ported to python 3.
 e.g.
 ```
 git clone https://github.com/pesieber/CLM5_features
