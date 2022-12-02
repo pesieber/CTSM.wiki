@@ -75,7 +75,7 @@ xmllint --noout --schema $CLMROOT/cime/config/xml_schemas/config_batch.xsd $HOME
 ```
 
 ## 4) CCLM2 root directory
-In $PROJECT (or where you want to build CCLM2), create a base directory for CCLM2 (this will be $CCLM2ROOT).
+In $PROJECT (or where you want to build CCLM2), create a base directory for CCLM2 (this will be $CCLM2ROOT).  
 e.g.
 ```
 cd $PROJECT
@@ -83,7 +83,7 @@ mkdir CCLM2
 ```
 
 ## 5) CLM-oasis interface
-In $CCLM2ROOT, clone the OASIS interface for CLM from https://github.com/pesieber/cesm2_oas.
+In $CCLM2ROOT, clone the OASIS interface for CLM from https://github.com/pesieber/cesm2_oas.  
 e.g.
 ```
 cd CCLM2
@@ -91,11 +91,11 @@ git clone https://github.com/pesieber/cesm2_oas
 ```
 
 ## 6) CLM
-In $CCLM2ROOT, clone CLM (the CLM base directory will be $CLMROOT)
+In $CCLM2ROOT, clone CLM (the CLM base directory will be $CLMROOT).  
 Note: running `checkout_externals` will clone the component versions specified in `Externals.cfg`.
 
 a) clm5.0
-This is the original code forked from NCAR, main addition is my jobscript: https://github.com/pesieber/CTSM.git.
+This is the original code forked from NCAR, main addition is my jobscript: https://github.com/pesieber/CTSM.git.  
 e.g.
 ```
 git clone -b release-clm5.0 https://github.com/pesieber/CTSM.git clm5.0
@@ -105,7 +105,7 @@ cd clm5.0
 
 b) CLM5_features [currently not working]
 This is Ronny's old code base with additional features, see README: https://github.com/pesieber/CLM5_features.
-Note that the code is not based on release-clm5.0. For instance, it is not ported to python 3.
+Note that the code is not based on release-clm5.0. For instance, it is not ported to python3.  
 e.g.
 ```
 git clone https://github.com/pesieber/CLM5_features
@@ -114,7 +114,7 @@ cd CLM5_features
 ```
 
 ## 7) Compile
-To build and run either of the CLM versions, run compile_cclm2.sh located in $CLMROOT.
+To build and run either of the CLM versions, run compile_cclm2.sh located in $CLMROOT.  
 e.g.
 ```
 cd clm5.0
