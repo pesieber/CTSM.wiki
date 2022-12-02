@@ -23,7 +23,7 @@ With parallel netcdf, the input files (domain) had to be classic netcdf, not net
 * Longitudes need to be defined as 0-360 (not -180 to 180 as previously). Abort introduced in CLM when a surface dataset with negative longitudes is read in, which happens in src/main/surfrdMod.F90 (see [this commit](https://github.com/ESCOMP/CTSM/commit/43b54eb445e97f1889baa7e50c96de5471195548#diff-3c242de5246fb5fedaae6c71e65a0f038a667cfb16c233f2f939368c0196a2da)). Negative longitudes have resulted in incorrect fields of reflected radiation at night time over the Americas as explained in [this issue](https://github.com/ESCOMP/ctsm/issues/507). 
 * Make sure CICE and MOSTART are turned off (compset I2000Clm50SpGs has a stub glacier component, MOSART_MODE=NULL). Otherwise we would need regional inputs to those models (difficult to define where the boundaries of basins are when you define a regional grid). -also, river runoff is a diagnostic which does not interfere with the other models. So as long as you don’t need river runoff, it is ok to turn MOSART off. 
 
-** European domain**
+**European domain**  
 Longitudes converted to 0-360. Note that there is also another lon dimension (vertices of lon), not sure if that one is ever used. Preferably produce fresh domain files. Not sure about the mapping files.
 
 
