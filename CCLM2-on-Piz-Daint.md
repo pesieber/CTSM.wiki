@@ -1,16 +1,16 @@
-# 7 steps to build and run CCLM2 on Piz Daint
+# 7 steps to build and run CCLM2 (CLM side only) on Piz Daint
 
 Currently under gcc
 
 1) **spack**: source and configure the preinstalled C2SM spack instance
-2) **OASIS library**: install (spack install oasis@master%gcc@9.3.0 fflags="-ffree-line-length-512")
+2) **OASIS library**: install with `spack install oasis@master%gcc@9.3.0 fflags="-ffree-line-length-512"`
 3) **.cime**: in your $HOME, clone https://github.com/pesieber/.cime
 4) **CCLM2 root directory**: in $PROJECT (or where you want to build CCLM2), create a base directory for CCLM2 (this will be $CCLM2ROOT)
 5) **CLM-oasis interface**: in $CCLM2ROOT, clone the OASIS interface for CLM: https://github.com/pesieber/cesm2_oas
 6) **CLM**: in $CCLM2ROOT, clone CLM (the CLM base directory will be $CLMROOT)
 * clm5.0 (original code forked from NCAR, main addition is my jobscript): https://github.com/pesieber/CTSM (clone the release-clm5.0 branch, see README)
 * CLM_features (Ronny's old code base with additional features, see README): https://github.com/pesieber/CLM5_features (clone main branch)
-7) **Compile**: to build either of the CLM versions (with/without OASIS library links and interface, for the European/global domain), run compile_cclm2.sh located in $CLMROOT
+7) **Compile**: to build CLM (with/without OASIS library links and interface, for the European/global domain), run compile_cclm2.sh located in $CLMROOT
 
 # The details
 ## 1) spack: source and configure the preinstalled C2SM spack instance
@@ -58,21 +58,24 @@ git clone https://github.com/pesieber/.cime
 git clone git@github.com:pesieber/.cime.git
 ```
 
-## 4) CCLM2 root directory: in $PROJECT (or where you want to build CCLM2), create a base directory for CCLM2 (this will be $CCLM2ROOT)
+## 4) CCLM2 root directory
+In $PROJECT (or where you want to build CCLM2), create a base directory for CCLM2 (this will be $CCLM2ROOT).
 e.g.
 ```
 cd $PROJECT
 mkdir CCLM2
 ```
 
-## 5) CLM-oasis interface: in $CCLM2ROOT, clone the OASIS interface for CLM: https://github.com/pesieber/cesm2_oas
+## 5) CLM-oasis interface
+In $CCLM2ROOT, clone the OASIS interface for CLM: https://github.com/pesieber/cesm2_oas
 e.g.
 ```
 cd CCLM2
 git clone https://github.com/pesieber/cesm2_oas
 ```
 
-## 6) CLM: in $CCLM2ROOT, clone CLM (the CLM base directory will be $CLMROOT)
+## 6) CLM
+In $CCLM2ROOT, clone CLM (the CLM base directory will be $CLMROOT)
 Note: running `checkout_externals` will clone the component versions specified in `Externals.cfg`.
 
 a) clm5.0
@@ -84,8 +87,8 @@ cd clm5.0
 ./manage_externals/checkout_externals
 ```
 
-b) CLM_features
-This is Ronny's old code base with additional features, see README
+b) CLM5_features [currently not working]
+This is Ronny's old code base with additional features, see README. Note that the code is not based on release-clm5.0. For instance, it is not ported to python 3.
 e.g.
 ```
 git clone https://github.com/pesieber/CLM5_features
@@ -102,13 +105,13 @@ bash compile_cclm2.sh
 ```
 
 Settings to review/adjust in `compile_cclm2.sh`:
-* $PROJ
-* With/without OASIS library links and interface
-* European/global domain
-* When new cesm input data are  needed on $SCRATCH, consider a separate xfer job to avoid rsyncing from the login node
+* $PROJ: set to your project
+* $COMPILER: choose to compile without or with OASIS library links and interface (gnu vs. gnu-oasis)
+* $DOMAIN: choose European/global domain
+* When new cesm input data are needed on $SCRATCH, consider a separate xfer job to avoid rsyncing lots of data from the login node
 
 # Directory structure on $SCRATCH
-* CCLM2_cases
-* CCLM2_inputdata
-* CCLM2_logs
-* CCLM2_output
+* CCLM2_cases (build and run)
+* CCLM2_inputdata (has to be on $SCRATCH to read at runtime)
+* CCLM2_logs (custom log written by `compile_cclm2.sh` and copy of `compile_cclm2.sh` itself)
+* CCLM2_output (after a successful run, CLM output is transferred from CCLM2_cases/run to here)
