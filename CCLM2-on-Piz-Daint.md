@@ -12,6 +12,8 @@ Currently under gcc
 * CLM_features (Ronny's old code base with additional features, see README): https://github.com/pesieber/CLM5_features (clone main branch)
 7) **Compile**: to build CLM (with/without OASIS library links and interface, for the European/global domain), run compile_cclm2.sh located in $CLMROOT
 
+When running CLM for the first time, new cesm input data are needed on $SCRATCH. Consider a separate xfer job to avoid rsyncing lots of data from the login node! (see step 7)
+
 # The details
 ## 1) spack
 a) Source the preinstalled C2SM spack instance (see https://c2sm.github.io/spack-c2sm/Install.html)
