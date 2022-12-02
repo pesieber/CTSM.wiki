@@ -53,9 +53,9 @@ spack install oasis@master%gcc@9.3.0 fflags="-ffree-line-length-512"
 
 ## 3) .cime
 Clone .cime in your $HOME from https://github.com/pesieber/.cime. This provides the configuration files for our machine (pizdaint), compilers (gnu, gnu-oasis) and batch system (slurm).  
+
 `config_machines.xml` defines the build and run environment (loaded modules), mpi library and directory structure. Also ESMF links if used.  
-`config_compilers.xml` defines compiler flags. Flags for oasis are included here (compiler "gnu-oasis").  
-The user oasis path is set automatically using `spack location -i oasis%gcc`.
+`config_compilers.xml` defines compiler flags. Flags for oasis are included here (compiler "gnu-oasis"). The user oasis path is set automatically using `spack location -i oasis%gcc`.
 
 With HTTPS
 ```
@@ -68,9 +68,11 @@ git clone git@github.com:pesieber/.cime.git
 ```
 
 When making changes to config files, verify as follows:
+```
 xmllint --noout --schema $CLMROOT/cime/config/xml_schemas/config_machines.xsd $HOME/.cime/config_machines.xml
 xmllint --noout --schema $CLMROOT/cime/config/xml_schemas/config_compilers_v2.xsd $HOME/.cime/config_compilers.xml
 xmllint --noout --schema $CLMROOT/cime/config/xml_schemas/config_batch.xsd $HOME/.cime/config_batch.xml
+```
 
 ## 4) CCLM2 root directory
 In $PROJECT (or where you want to build CCLM2), create a base directory for CCLM2 (this will be $CCLM2ROOT).
