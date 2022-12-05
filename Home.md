@@ -1,1 +1,1 @@
-Welcome to the CTSM wiki!
+Welcome to the CTSM for CCLM2 wiki!
