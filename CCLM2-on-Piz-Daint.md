@@ -22,7 +22,7 @@ module load cray-python
 source /project/g110/spack/user/daint/spack/share/spack/setup-env.sh
 ```
 
-Alternative: automatically source the correct preinstalled spack instance depending on the machine you are working on
+Alternative: automatically source the correct preinstalled spack instance depending on the machine you are working on.   
 Add in your .bashrc:
 ```
 case $(hostname -s) in  
