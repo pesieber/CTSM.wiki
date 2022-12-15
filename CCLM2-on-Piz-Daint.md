@@ -1,9 +1,9 @@
 # 7 steps to build and run CCLM2 (CLM side only) on Piz Daint
 
-Currently under gcc
+Currently under gnu/gcc (some parts for nvidia/nvhpc added)
 
 1) **spack**: source and configure the preinstalled C2SM spack instance
-2) **OASIS library**: install with `spack install oasis@master%gcc@9.3.0 fflags="-ffree-line-length-512"`
+2) **OASIS library**: install with spack
 3) **.cime**: in your $HOME, clone https://github.com/pesieber/.cime
 4) **CCLM2 root directory**: in $PROJECT (or where you want to build CCLM2), create a base directory for CCLM2 (this will be $CCLM2ROOT)
 5) **CLM-oasis interface**: in $CCLM2ROOT, clone the OASIS interface for CLM: https://github.com/pesieber/cesm2_oas
@@ -46,16 +46,25 @@ config:
 ```
 
 ## 2) OASIS library
-Install with spack (requires an existing spack recipe!).
+Install with spack (requires an existing spack recipe!).  
+For gcc:
 ```
 spack install oasis@master%gcc@9.3.0 fflags="-ffree-line-length-512"
+```
+
+For nvhpc:
+```
+spack install oasis%nvhpc
 ```
 
 ## 3) .cime
 Clone .cime in your $HOME from https://github.com/pesieber/.cime. This provides the configuration files for our machine (pizdaint), compilers (gnu, gnu-oasis) and batch system (slurm).  
 
-`config_machines.xml` defines the build and run environment (loaded modules), mpi library and directory structure. Also ESMF links if used.  
-`config_compilers.xml` defines compiler flags. Flags for oasis are included here (compiler "gnu-oasis"). The user oasis path is set automatically using `spack location -i oasis%gcc`.
+`config_machines.xml` defines the build and run environment (loaded modules), mpi library and directory structure. Also ESMF links if used (unfinished).  
+PrgEnv and compiler gnu/gcc: PrgEnv-gnu and gcc/9.3.0 (switch from default)
+PrgEnv and compiler nvidia/nvhpc: PrgEnv-nvidia and nvhpc/21.3 (add to nvidia/21.3 loaded by PrgEnv-nvidia)
+  
+`config_compilers.xml` defines compiler flags. Flags for oasis are included here (compiler "gnu-oasis" and "nvhpc-oasis"). The user oasis path is set automatically using `spack location -i oasis%gcc` and `spack location -i oasis%nvhpc`.
 
 With HTTPS
 ```
