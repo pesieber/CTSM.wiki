@@ -130,11 +130,10 @@ cd clm5.0
 bash compile_cclm2.sh
 ```
 
-Settings to review/adjust in `compile_cclm2.sh`:
-* $PROJ: set to your project
-* $COMPILER: choose to compile without or with OASIS library links and interface (gnu vs. gnu-oasis)
-* $DOMAIN: choose European/global domain
-* When new cesm input data are needed on $SCRATCH, consider a separate xfer job to avoid rsyncing lots of data from the login node
+Settings to review/adapt in `compile_cclm2.sh`:
+* $COMPILER: choose compiler and compiling without/with OASIS library links and interface (gnu vs. gnu-oasis, nvhpc vs. nvhpc-oasis)
+* $DOMAIN: choose EURO-CORDEX (eur), South-America (sa) or global (glob) domain
+* CESM inputdata are synced from the project folder to $SCRATCH with a separate xfer job; consider running ./case.submit with a dependency so the job can only start after the transfer job has been completed (usually the transfer is much faster than the build)
 
 # Directory structure on $SCRATCH
 * CCLM2_cases (build and run)
