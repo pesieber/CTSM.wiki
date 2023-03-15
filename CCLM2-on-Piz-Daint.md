@@ -112,22 +112,20 @@ cd clm5.0
 ./manage_externals/checkout_externals
 ```
 
-b) CLM5_features [currently not working]
+b) CLM5_features
 This is Ronny's old code base with additional features, see README: https://github.com/pesieber/CLM5_features.
-Note that the code is not based on release-clm5.0. For instance, it is not ported to python3.  
+Note that the code is not based on release-clm5.0, although most science updates for clm5.0 are included. However, it is not ported to python3.  
+The version of checkout_externals requires fails with python >=3.8, therefore switch to lower version on daint by unloading cray-python (gives python3.6).
 e.g.
 ```
-git clone https://github.com/pesieber/CLM5_features
-cd CLM5_features
+git clone git@github.com:pesieber/CLM5_features.git clm5_features
+module unload cray-python
+cd clm5_features
 ./manage_externals/checkout_externals
 ```
 
-This will fail with python >=3.8 (i.e. on daint) with error message: "Checking status of externals: cam, dictionary keys changed during iteration". To work around this problem, run the following commands from $CLMROOT:
-```
-rm -r manage_externals
-git clone -b manic-v1.1.8 https://github.com/ESMCI/manage_externals.git
-```
-Then you should be able to run ./manage_externals/checkout_externals without issue.
+For another workaround see here: https://bb.cgd.ucar.edu/cesm/threads/known-issue-running-manage_externals-with-python-3-8-and-later.5072/  
+But this would replace the manage_externals directory where we have inserted a new cime tag with fixed floor division: https://github.com/pesieber/cime/tree/cime_python3  
 
 ## 7) Compile
 To build and run either of the CLM versions, run compile_cclm2.sh located in $CLMROOT.  
