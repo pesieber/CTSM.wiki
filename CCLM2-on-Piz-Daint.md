@@ -122,8 +122,7 @@ cd CLM5_features
 ./manage_externals/checkout_externals
 ```
 
-This will fail with python >=3.8 (i.e. on daint) with error message: "Checking status of externals: cam, dictionary keys changed during iteration"
-To work around ths problem, run the following commands from $CLMROOT:
+This will fail with python >=3.8 (i.e. on daint) with error message: "Checking status of externals: cam, dictionary keys changed during iteration". To work around this problem, run the following commands from $CLMROOT:
 ```
 rm -r manage_externals
 git clone -b manic-v1.1.8 https://github.com/ESMCI/manage_externals.git
