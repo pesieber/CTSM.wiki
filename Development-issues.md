@@ -24,6 +24,7 @@ With parallel netcdf, the input files (domain) had to be classic netcdf, not net
 * Make sure CICE and MOSTART are turned off (compset I2000Clm50SpGs has a stub glacier component, MOSART_MODE=NULL). Otherwise we would need regional inputs to those models (difficult to define where the boundaries of basins are when you define a regional grid). -also, river runoff is a diagnostic which does not interfere with the other models. So as long as you don’t need river runoff, it is ok to turn MOSART off. 
 
 **European domain**  
-Longitudes converted to 0-360. Note that there is also another lon dimension (vertices of lon), not sure if that one is ever used. Preferably produce fresh domain files. Not sure about the mapping files.
+Longitudes converted to 0-360 (variable xc for grid cell centers, variable xv for grid cell vertices is already in the right format).  
+OASIS_dummy.nc needs the same modifications
 
 
