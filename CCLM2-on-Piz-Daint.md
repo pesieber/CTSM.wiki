@@ -113,9 +113,9 @@ cd clm5.0
 ```
 
 b) CLM5_features
-This is Ronny's old code base with additional features, see README: https://github.com/pesieber/CLM5_features.
-Note that the code is not based on release-clm5.0, although most science updates for clm5.0 are included. However, it is not ported to python3.  
-The version of checkout_externals requires fails with python >=3.8, therefore switch to lower version on daint by unloading cray-python (gives python3.6).
+This is Ronny's old code base with additional features, see README: https://github.com/pesieber/CLM5_features. The code is not based on release-clm5.0, although most science updates for clm5.0 are included. Issues:
+* The code is based on python2 and we "ported" it to python3 by rewriting floor divisions from / to // so they evaluate to integer, not to float.
+* The version of checkout_externals fails with python >=3.8, therefore we switch to a lower version on daint by unloading cray-python (gives python3.6).
 e.g.
 ```
 git clone git@github.com:pesieber/CLM5_features.git clm5_features
@@ -125,7 +125,7 @@ cd clm5_features
 ```
 
 For another workaround see here: https://bb.cgd.ucar.edu/cesm/threads/known-issue-running-manage_externals-with-python-3-8-and-later.5072/  
-But this would replace the manage_externals directory where we have inserted a new cime tag with fixed floor division: https://github.com/pesieber/cime/tree/cime_python3  
+However, this would replace the manage_externals directory where we have inserted a new cime tag with fixed floor division: https://github.com/pesieber/cime/tree/cime_python3  
 
 ## 7) Compile
 To build and run either of the CLM versions, run compile_cclm2.sh located in $CLMROOT.  
@@ -138,9 +138,15 @@ bash compile_cclm2.sh
 Settings to review/adapt in `compile_cclm2.sh`:
 * $COMPILER: choose compiler and compiling without/with OASIS library links and interface (gnu vs. gnu-oasis, nvhpc vs. nvhpc-oasis)
 * $DOMAIN: choose EURO-CORDEX (eur), South-America (sa) or global (glob) domain
-* CESM inputdata are synced from the project folder to $SCRATCH with a separate xfer job; consider running ./case.submit with a dependency so the job can only start after the transfer job has been completed (usually the transfer is much faster than the build)
+* CESM inputdata are synced from the project folder to $SCRATCH with a separate xfer job; consider running ./case.submit with a dependency so the job can only start after the transfer job has been completed (usually the transfer is much faster than the build). Alternatively, run the xfer job before and then rsync from the compile script for individual updates in the input files
 
-# Directory structure on $SCRATCH
+**Notes on regional domain and OASIS coupling**
+* Domain file and surface dataset (fsurdat) need to have the same grid and extent
+* Longitudes in the domain file ('xc') now need to be specified as 0-360, not -180/180 around the zero line
+* OASIS_dummy.nc contains identical domain variables but dimensions are ('lat', 'lon', 'nv'). ('xc' needs to be specified as 0-360)
+* OASIS_dummy.nc and OASIS.stream.txt are required by DATM to specify the grid of the COSMO atmospheric forcing, replacing the prescribed forcing from e.g. GSWP. Both need to be placed in $CASEDIR/run and the stream file has to be specified in DATM's namelist datm_in. There steps are performed by the job script (no need for manual changes!). For info on DATM streams see [documentation](see also https://esmci.github.io/cime/versions/maint-5.6/html/data_models/input-namellists.html).
+
+## Directory structure on $SCRATCH
 * CCLM2_cases (build and run)
 * CCLM2_inputdata (has to be on $SCRATCH to read at runtime)
 * CCLM2_logs (custom log written by `compile_cclm2.sh` and copy of `compile_cclm2.sh` itself)
