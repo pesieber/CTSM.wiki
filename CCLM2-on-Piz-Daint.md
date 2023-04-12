@@ -2,7 +2,7 @@
 
 Currently under gnu/gcc (some parts for nvidia/nvhpc added)
 
-1) **spack**: source and configure the preinstalled C2SM spack instance
+1) **spack**: install and configure a C2SM spack instance
 2) **OASIS library**: install with spack
 3) **.cime**: in your $HOME, clone https://github.com/pesieber/.cime
 4) **CCLM2 root directory**: in $PROJECT (or where you want to build CCLM2), create a base directory for CCLM2 (this will be $CCLM2ROOT)
@@ -15,35 +15,9 @@ Currently under gnu/gcc (some parts for nvidia/nvhpc added)
 When running CLM for the first time, new cesm input data are needed on $SCRATCH. Consider a separate xfer job to avoid rsyncing lots of data from the login node! (see step 7)
 
 # The details
-## 1) spack
-a) Source the preinstalled C2SM spack instance (see https://c2sm.github.io/spack-c2sm/Install.html)
-```
-module load cray-python
-source /project/g110/spack/user/daint/spack/share/spack/setup-env.sh
-```
-
-Alternative: automatically source the correct preinstalled spack instance depending on the machine you are working on.   
-Add in your .bashrc:
-```
-case $(hostname -s) in  
-      tsa*|arolla*) module load python/3.7.4; export SPACK_ROOT=/project/g110/spack/user/tsa/spack ;;  
-      daint*) module load cray-python; export SPACK_ROOT=/project/g110/spack/user/daint/spack ;;  
-esac  
-source $SPACK_ROOT/share/spack/setup-env.sh  
-```
-
-b) Change location for spack package installations  
-Default is $SCRATCH, use $PROJECT or $STORE which are not wiped-out regularly.
-Create config.yaml
-```
-mkdir .spack
-touch ~/.spack/config.yaml
-```
-Add in your config.yaml file:
-```
-config:
-   install_tree: /project/sm61/psieber/spack-install/
-```
+## 1) C2SM spack
+See separate page, ideally switch to your own installation of C2SM spack instead of sourcing the preinstalled instance on daint:  
+https://github.com/pesieber/CTSM/wiki/C2SM-spack-on-Piz-Daint
 
 ## 2) OASIS library
 Install with spack (requires an existing spack recipe!).  
