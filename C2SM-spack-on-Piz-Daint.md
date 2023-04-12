@@ -21,7 +21,7 @@ Preferably on $PROJECT:
 `git clone --depth 1 --recurse-submodules --shallow-submodules -b v0.18.1.3 git@github.com:C2SM/spack-c2sm.git`
 
 Add in your .bashrc (gets spack in the command line, auto-detects your machine and configures your instance for it)  
-`. spack-c2sm/setup-env.sh`
+`source $PROJECT/spack-c2sm/setup-env.sh`
 
 ## Old: source the preinstalled C2SM spack instance
 See https://c2sm.github.io/spack-c2sm/Install.html  
