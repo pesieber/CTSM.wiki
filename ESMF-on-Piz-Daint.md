@@ -11,7 +11,9 @@ Old: `os.environ['ESMF_CXXLINKLIBS'] = '-lmpifort'`
 New: `os.environ['ESMF_CXXLINKLIBS'] = 'libmpichcxx'`  
 
 Now install with C2SM spack:   
-`spack install esmf@8.1.1%gcc@9.3.0 ~pnetcdf`
+`spack install esmf@8.2.0%gcc@9.3.0 ~pnetcdf`
+
+Note that version `esmf@8.1.1` leads to: Error: There is no specific subroutine for the generic 'esmf_xgridget' at (1)
 
 ## ESMF for nvhpc
 Jonas made a spack recipe that could be installed with spack dev-build <spec> and some manual hacks.  
