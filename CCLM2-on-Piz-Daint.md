@@ -8,8 +8,6 @@ Currently under gnu/gcc (some parts for nvidia/nvhpc added)
 4) **CCLM2 root directory**: in $PROJECT (or where you want to build CCLM2), create a base directory for CCLM2 (this will be $CCLM2ROOT)
 5) **CLM-oasis interface**: in $CCLM2ROOT, clone the OASIS interface for CLM: https://github.com/pesieber/cesm2_oas
 6) **CLM**: in $CCLM2ROOT, clone CLM (the CLM base directory will be $CLMROOT)
-* clm5.0 (original code forked from NCAR, main addition is my jobscript): https://github.com/pesieber/CTSM (clone the release-clm5.0 branch, see README)
-* CLM_features (Ronny's old code base with additional features, see README): https://github.com/pesieber/CLM5_features (clone main branch)
 7) **Compile**: to build CLM (with/without OASIS library links and interface, for the European/global domain), run compile_cclm2.sh located in $CLMROOT
 
 When running CLM for the first time, new cesm input data are needed on $SCRATCH. Consider a separate xfer job to avoid rsyncing lots of data from the login node! (see step 7)
@@ -77,16 +75,27 @@ git clone https://github.com/pesieber/cesm2_oas
 In $CCLM2ROOT, clone CLM (the CLM base directory will be $CLMROOT).  
 Note: running `checkout_externals` will clone the component versions specified in `Externals.cfg`.
 
-a) clm5.0
-This is the original code forked from NCAR, main addition is my jobscript: https://github.com/pesieber/CTSM.git.  
+**a) clm5.0**  
+This is the original code forked from NCAR, no updates merged since Nov 2022.  
+Main addition is my jobscript: https://github.com/pesieber/CTSM/blob/release-clm5.0/compile_cclm2.sh   
 e.g.
 ```
-git clone -b release-clm5.0 https://github.com/pesieber/CTSM.git clm5.0
+git clone -b release-clm5.0 git@github.com:pesieber/CTSM.git clm5.0
 cd clm5.0
 ./manage_externals/checkout_externals
 ```
 
-b) CLM5_features
+**b) CTSMdev**  
+This is the original code forked from NCAR, with updates in the development branch merged in April 2023.  
+Uses the same jobscript as for clm5.0.
+e.g.
+```
+git clone -b master git@github.com:pesieber/CTSM.git CTSMdev
+cd CTSMdev
+./manage_externals/checkout_externals
+```
+
+**c) CLM5_features**  
 This is Ronny's old code base with additional features, see README: https://github.com/pesieber/CLM5_features. The code is not based on release-clm5.0, although most science updates for clm5.0 are included. Issues:
 * The code is based on python2 and we "ported" it to python3 by rewriting floor divisions from / to // so they evaluate to integer, not to float.
 * The version of checkout_externals fails with python >=3.8, therefore we switch to a lower version on daint by unloading cray-python (gives python3.6).
