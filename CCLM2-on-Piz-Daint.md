@@ -31,16 +31,20 @@ spack install oasis%nvhpc +fix_mct_conflict
 ```
 
 ## 3) cosmo
+### cpu
 ```
-spack install oasis@master%gcc@9.3.0 +fix_mct_conflict fflags="-ffree-line-length-512"
+spack installcosmo cosmo@c2sm-features%gcc@9.3.0 cosmo_target=cpu ~cppdycore +oasis
+```
+or
+```
+spack installcosmo cosmo@c2sm-features%nvhpc cosmo_target=cpu ~cppdycore +oasis ^mpich%nvhpc
+```
+### gpu
+```
+spack installcosmo cosmo@c2sm-features%nvhpc +oasis ^mpich%nvhpc
 ```
 
-For nvhpc:
-```
-spack install oasis%nvhpc +fix_mct_conflict
-```
-
-## 3) .cime
+## 4) .cime
 Clone .cime in your $HOME from https://github.com/pesieber/.cime. This provides the configuration files for our machine (pizdaint), compilers (gnu, gnu-oasis) and batch system (slurm).  
 
 `config_machines.xml` defines the build and run environment (loaded modules), mpi library and directory structure. Also ESMF links if used (unfinished).  
@@ -66,7 +70,7 @@ xmllint --noout --schema $CLMROOT/cime/config/xml_schemas/config_compilers_v2.xs
 xmllint --noout --schema $CLMROOT/cime/config/xml_schemas/config_batch.xsd $HOME/.cime/config_batch.xml
 ```
 
-## 4) CCLM2 root directory
+## 5) CCLM2 root directory
 In $PROJECT (or where you want to build CCLM2), create a base directory for CCLM2 (this will be $CCLM2ROOT).  
 e.g.
 ```
@@ -74,7 +78,7 @@ cd $PROJECT
 mkdir CCLM2
 ```
 
-## 5) CLM-oasis interface
+## 6) CLM-oasis interface
 In $CCLM2ROOT, clone the OASIS interface for CLM from https://github.com/pesieber/cesm2_oas.  
 e.g.
 ```
@@ -82,7 +86,7 @@ cd CCLM2
 git clone https://github.com/pesieber/cesm2_oas
 ```
 
-## 6) CLM
+## 7) CLM
 In $CCLM2ROOT, clone CLM (the CLM base directory will be $CLMROOT).  
 Note: running `checkout_externals` will clone the component versions specified in `Externals.cfg`.
 
@@ -121,7 +125,8 @@ cd clm5_features
 For another workaround see here: https://bb.cgd.ucar.edu/cesm/threads/known-issue-running-manage_externals-with-python-3-8-and-later.5072/  
 However, this would replace the manage_externals directory where we have inserted a new cime tag with fixed floor division: https://github.com/pesieber/cime/tree/cime_python3  
 
-## 7) Compile
+## 8) Compile
+For the CCLM2 test case, see 9)
 To build and run either of the CLM versions, run compile_cclm2.sh located in $CLMROOT.  
 e.g.
 ```
@@ -145,3 +150,13 @@ Settings to review/adapt in `compile_cclm2.sh`:
 * CCLM2_inputdata (has to be on $SCRATCH to read at runtime)
 * CCLM2_logs (custom log written by `compile_cclm2.sh` and copy of `compile_cclm2.sh` itself)
 * CCLM2_output (after a successful run, CLM output is transferred from CCLM2_cases/run to here)
+
+## 9) test case
+Create a test case for the EU-CORDEX_50km configuration like this
+```
+./compile_cclm2.sh test
+```
+In the created case, go to the `run` folder. There copy or link these files:
+* `cesm.exe` (e.g. with `ln -s ../bld/cesm.exe .`)
+* `cosmo` (either from the `cosmo/ACC` folder for a local build or find it using `spack find -p cosmo@...` otherwise)
+* `cosmo_env.sh` which you can generate with `spack load --sh cosmo@... > cosmo_env.sh`
