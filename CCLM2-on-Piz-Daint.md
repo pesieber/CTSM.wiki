@@ -34,11 +34,11 @@ spack install oasis%nvhpc +fix_mct_conflict
 ## 3) cosmo
 ### cpu
 ```
-spack installcosmo cosmo@c2sm-features%gcc@9.3.0 cosmo_target=cpu ~cppdycore +oasis
+spack installcosmo cosmo@c2sm-features%gcc@9.3.0 cosmo_target=cpu ~cppdycore +oasis ^oasis+fix_mct_conflict
 ```
 or
 ```
-spack installcosmo cosmo@c2sm-features%nvhpc cosmo_target=cpu ~cppdycore +oasis ^mpich%nvhpc
+spack installcosmo cosmo@c2sm-features%nvhpc cosmo_target=cpu ~cppdycore +oasis ^mpich%nvhpc ^oasis+fix_mct_conflict
 ```
 ### gpu
 ```
@@ -128,7 +128,7 @@ However, this would replace the manage_externals directory where we have inserte
 
 ## 8) Compile
 For the CCLM2 test case, see 9)
-To build and run either of the CLM versions, run compile_cclm2.sh located in $CLMROOT.  
+To build and run either of the CLM versions, run compile_cclm2.sh located in $CLMROOT with spack loaded (`source path/to/spack/setup_env.sh`).
 e.g.
 ```
 cd clm5.0
