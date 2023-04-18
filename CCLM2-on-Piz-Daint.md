@@ -10,6 +10,7 @@ Currently under gnu/gcc (some parts for nvidia/nvhpc added)
 6) **CLM-oasis interface**: in $CCLM2ROOT, clone the OASIS interface for CLM: https://github.com/pesieber/cesm2_oas
 7) **CLM**: in $CCLM2ROOT, clone CLM (the CLM base directory will be $CLMROOT)
 8) **Compile**: to build CLM (with/without OASIS library links and interface, for the European/global domain), run compile_cclm2.sh located in $CLMROOT
+9) **test**
 
 When running CLM for the first time, new cesm input data are needed on $SCRATCH. Consider a separate xfer job to avoid rsyncing lots of data from the login node! (see step 7)
 
