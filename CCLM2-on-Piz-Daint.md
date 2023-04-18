@@ -161,3 +161,7 @@ In the created case, go to the `run` folder. There copy or link these files:
 * `cesm.exe` (e.g. with `ln -s ../bld/cesm.exe .`)
 * `cosmo` (either from the `cosmo/ACC` folder for a local build or find it using `spack find -p cosmo@...` otherwise)
 * `cosmo_env.sh` which you can generate with `spack load --sh cosmo@... > cosmo_env.sh`
+Finally submit the case with
+```
+./submit_cclm2.sh
+```
