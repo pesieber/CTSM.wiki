@@ -23,7 +23,7 @@ https://github.com/pesieber/CTSM/wiki/C2SM-spack-on-Piz-Daint
 Install with spack (requires an existing spack recipe!).  
 For gcc:
 ```
-spack install oasis@master%gcc@9.3.0 +fix_mct_conflict fflags="-ffree-line-length-512"
+spack install oasis@master%gcc@9.3.0 +fix_mct_conflict
 ```
 
 For nvhpc:
