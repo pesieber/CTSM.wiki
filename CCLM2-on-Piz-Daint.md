@@ -4,11 +4,12 @@ Currently under gnu/gcc (some parts for nvidia/nvhpc added)
 
 1) **spack**: install and configure a C2SM spack instance
 2) **OASIS library**: install with spack
-3) **.cime**: in your $HOME, clone https://github.com/pesieber/.cime
-4) **CCLM2 root directory**: in $PROJECT (or where you want to build CCLM2), create a base directory for CCLM2 (this will be $CCLM2ROOT)
-5) **CLM-oasis interface**: in $CCLM2ROOT, clone the OASIS interface for CLM: https://github.com/pesieber/cesm2_oas
-6) **CLM**: in $CCLM2ROOT, clone CLM (the CLM base directory will be $CLMROOT)
-7) **Compile**: to build CLM (with/without OASIS library links and interface, for the European/global domain), run compile_cclm2.sh located in $CLMROOT
+3) **cosmo**: install with spack
+4) **.cime**: in your $HOME, clone https://github.com/pesieber/.cime
+5) **CCLM2 root directory**: in $PROJECT (or where you want to build CCLM2), create a base directory for CCLM2 (this will be $CCLM2ROOT)
+6) **CLM-oasis interface**: in $CCLM2ROOT, clone the OASIS interface for CLM: https://github.com/pesieber/cesm2_oas
+7) **CLM**: in $CCLM2ROOT, clone CLM (the CLM base directory will be $CLMROOT)
+8) **Compile**: to build CLM (with/without OASIS library links and interface, for the European/global domain), run compile_cclm2.sh located in $CLMROOT
 
 When running CLM for the first time, new cesm input data are needed on $SCRATCH. Consider a separate xfer job to avoid rsyncing lots of data from the login node! (see step 7)
 
@@ -20,6 +21,16 @@ https://github.com/pesieber/CTSM/wiki/C2SM-spack-on-Piz-Daint
 ## 2) OASIS library
 Install with spack (requires an existing spack recipe!).  
 For gcc:
+```
+spack install oasis@master%gcc@9.3.0 +fix_mct_conflict fflags="-ffree-line-length-512"
+```
+
+For nvhpc:
+```
+spack install oasis%nvhpc +fix_mct_conflict
+```
+
+## 3) cosmo
 ```
 spack install oasis@master%gcc@9.3.0 +fix_mct_conflict fflags="-ffree-line-length-512"
 ```
