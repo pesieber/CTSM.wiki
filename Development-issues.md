@@ -27,4 +27,9 @@ With parallel netcdf, the input files (domain) had to be classic netcdf, not net
 Longitudes converted to 0-360 (variable xc for grid cell centers, variable xv for grid cell vertices is already in the right format).  
 OASIS_dummy.nc needs the same modifications
 
+**CLM with nvhpc**  
+Jonas J: I hacked something together to make clm compile with nvhpc: https://github.com/pesieber/CTSM/tree/nvhpc-oasis  
+It needs this .cime: https://github.com/pesieber/.cime/tree/nvhpc-oasis  
+Prequisite is a sourced spack instance with an installation of `spack install oasis@master%nvhpc +fix_mct_conflict`
+
 
