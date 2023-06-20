@@ -10,7 +10,6 @@ Currently under gnu/gcc (some parts for nvidia/nvhpc added)
 6) **CLM-oasis interface**: in $CCLM2ROOT, clone the OASIS interface for CLM: https://github.com/pesieber/cesm2_oas
 7) **CLM**: in $CCLM2ROOT, clone CLM (the CLM base directory will be $CLMROOT)
 8) **Compile**: to build CLM (with/without OASIS library links and interface, for the European/global domain), run compile_cclm2.sh located in $CLMROOT
-9) **test**
 
 When running CLM for the first time, new cesm input data are needed on $SCRATCH. Consider a separate xfer job to avoid rsyncing lots of data from the login node! (see step 7)
 
@@ -151,17 +150,3 @@ Settings to review/adapt in `compile_cclm2.sh`:
 * CCLM2_inputdata (has to be on $SCRATCH to read at runtime)
 * CCLM2_logs (custom log written by `compile_cclm2.sh` and copy of `compile_cclm2.sh` itself)
 * CCLM2_output (after a successful run, CLM output is transferred from CCLM2_cases/run to here)
-
-## 9) test case
-Create a test case for the EU-CORDEX_50km configuration like this
-```
-./compile_cclm2.sh test
-```
-In the created case, go to the `run` folder. There copy or link these files:
-* `cesm.exe` (e.g. with `ln -s ../bld/cesm.exe .`)
-* `cosmo` (either from the `cosmo/ACC` folder for a local build or find it using `spack find -p cosmo@...` otherwise)
-* `cosmo_env.sh` which you can generate with `spack load --sh cosmo@... > cosmo_env.sh`
-Finally submit the case with
-```
-./submit_cclm2.sh
-```
