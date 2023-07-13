@@ -20,29 +20,27 @@ https://github.com/pesieber/CTSM/wiki/C2SM-spack-on-Piz-Daint
 
 ## 2) OASIS library
 Install with spack (requires an existing spack recipe!).  
-For gcc:
+For gcc (needed for linking CLM):
 ```
 spack install oasis@master%gcc@9.3.0 +fix_mct_conflict
 ```
 
-For nvhpc:
+For nvhpc (needed for linking COSMO):
 ```
-spack install oasis%nvhpc +fix_mct_conflict
+spack install oasis@master%nvhpc +fix_mct_conflict
 ```
 
 ## 3) cosmo
+### gpu (default, faster)
+```
+spack installcosmo cosmo@c2sm-features%nvhpc +oasis ^mpich%nvhpc ^oasis+fix_mct_conflict
+```
+
 ### cpu
-```
-spack installcosmo cosmo@c2sm-features%gcc@9.3.0 cosmo_target=cpu ~cppdycore +oasis ^oasis+fix_mct_conflict
-```
-or
 ```
 spack installcosmo cosmo@c2sm-features%nvhpc cosmo_target=cpu ~cppdycore +oasis ^mpich%nvhpc ^oasis+fix_mct_conflict
 ```
-### gpu
-```
-spack installcosmo cosmo@c2sm-features%nvhpc +oasis ^mpich%nvhpc
-```
+
 
 ## 4) .cime
 Clone .cime in your $HOME from https://github.com/pesieber/.cime. This provides the configuration files for our machine (pizdaint), compilers (gnu, gnu-oasis) and batch system (slurm).  
