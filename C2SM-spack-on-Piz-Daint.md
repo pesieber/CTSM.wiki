@@ -12,7 +12,7 @@ rm -rf ~/.spack # removes user scope data
 
 Also:
 * remove directories on $SCRATCH (build-stage and module files)
-* remove directories on $PROJECT
+* remove directories on $PROJECT (spack-c2sm and spack-install)
 * remove or update entries in .bashrc
 
 ## New: install your own C2SM spack instance
@@ -22,6 +22,10 @@ Preferably on $PROJECT:
 
 Add in your .bashrc (gets spack in the command line, auto-detects your machine and configures your instance for it)  
 `source $PROJECT/spack-c2sm/setup-env.sh`
+
+Add in ~/.spack/config.yaml   
+`config:   `
+   `install_tree: /project/sm61/psieber/spack-install/`
 
 ## Old: source the preinstalled C2SM spack instance
 See https://c2sm.github.io/spack-c2sm/Install.html  
