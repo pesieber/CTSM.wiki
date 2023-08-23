@@ -30,7 +30,9 @@ For nvhpc (needed for linking COSMO):
 spack install oasis@master%nvhpc +fix_mct_conflict
 ```
 
-## 3) cosmo
+## 3) cosmo   
+Requirement: Be added in https://github.com/orgs/C2SM-RCM as a member, and to the "Users" team for access to cosmo via c2sm-spack   
+
 ### gpu (default, faster)
 ```
 spack installcosmo cosmo@c2sm-features%nvhpc +oasis ^mpich%nvhpc ^oasis+fix_mct_conflict
