@@ -30,7 +30,7 @@ For nvhpc (needed for linking COSMO):
 spack install oasis@master%nvhpc +fix_mct_conflict
 ```
 
-## 3) cosmo   
+## 3) COSMO   
 Requirement: Be added in https://github.com/orgs/C2SM-RCM as a member, and to the "Users" team for access to cosmo via c2sm-spack   
 
 ### gpu (default, faster)
@@ -53,12 +53,6 @@ PrgEnv and compiler nvidia/nvhpc: PrgEnv-nvidia and nvhpc/21.3 (add to nvidia/21
   
 `config_compilers.xml` defines compiler flags. Flags for oasis are included here (compiler "gnu-oasis" and "nvhpc-oasis"). The user oasis path is set automatically using `spack location -i oasis%gcc` and `spack location -i oasis%nvhpc`.
 
-With HTTPS
-```
-git clone https://github.com/pesieber/.cime
-```
-
-Or with SSH key
 ```
 git clone git@github.com:pesieber/.cime.git
 ```
