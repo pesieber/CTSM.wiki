@@ -77,7 +77,7 @@ In $CCLM2ROOT, clone the OASIS interface for CLM from https://github.com/pesiebe
 e.g.
 ```
 cd CCLM2
-git clone https://github.com/pesieber/cesm2_oas
+git clone git@github.com:pesieber/cesm2_oas.git
 ```
 
 ## 7) CLM
